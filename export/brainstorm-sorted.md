@@ -1,7 +1,7 @@
 # Brainstormed Improvements — Sorted by Category
 
 - **Updated:** 2026-12-24
-- **Source:** All **116** entries copied verbatim from `export/brainstorm.md` (none dropped or reworded; original `#` IDs preserved).
+- **Source:** All **106** entries copied verbatim from `export/brainstorm.md` (none dropped or reworded; original `#` IDs preserved).
 - **Outside:** `ADVERSARIAL_AUDIT.md`.
 
 ## Category Index
@@ -9,25 +9,24 @@
 | Category | Count |
 | --- | ---: |
 | Accessibility, Readability & Privacy | 3 |
-| Mobile Navigation, Shell & Quick Access | 5 |
-| Species Dashboard & Daily Barn Check-Ins | 4 |
-| Herd Management, Profiles & Photos | 18 |
+| Mobile Navigation, Shell & Quick Access | 3 |
+| Species Dashboard & Daily Barn Check-Ins | 3 |
+| Herd Management, Profiles & Photos | 16 |
 | Bench Mode, Voice Dictation & Treatment Logging | 5 |
-| Breeding, Litters & Growth | 10 |
+| Breeding, Litters & Growth | 9 |
 | Pedigree, Genetics & Ancestor Analysis | 10 |
-| Shows, E-Legs & Judge's Notebook | 9 |
+| Shows, E-Legs & Judge's Notebook | 8 |
 | Facility, Cages & Biosecurity | 3 |
-| Tasks, Calendar & Scheduling | 8 |
+| Tasks, Calendar & Scheduling | 7 |
 | Feed, Economics, Processing, Fiber & Tax | 11 |
 | Client CRM, Sales & Barn Journal | 6 |
-| Import, Export, Backup, Data Health & OCR | 13 |
-| Printing, Packets, Reports & Onboarding | 11 |
-| **Total** | **116** |
+| Import, Export, Backup, Data Health & OCR | 12 |
+| Printing, Packets, Reports & Onboarding | 10 |
+| **Total** | **106** |
 
 ---
 
 ## Accessibility, Readability & Privacy (3)
-
 *Making the whole app easier to read outdoors, steadier to use, and safer to share in screenshots.*
 
 ### 1. Text-Size Scale & High-Contrast "Barn Sunlight" Theme
@@ -45,11 +44,9 @@
 - **Idea:** Add a quick toggle that masks **buyer names, emails, phones, street addresses, and dollar prices** on screen (replaced with `••••`) while leaving animal names, pedigrees, and genetics visible.
 - **Why:** Lets breeders safely take screenshots or show their pedigree screen at clubs/shows without exposing personal or customer info.
 
-
 ---
 
-## Mobile Navigation, Shell & Quick Access (5)
-
+## Mobile Navigation, Shell & Quick Access (3)
 *Getting around fast on a small phone screen or desktop without digging through menus.*
 
 ### 2. Customizable Mobile Bottom Bar + "More" Drawer
@@ -62,32 +59,15 @@
 - **Idea:** Add an offline quick-jump sheet triggered by `/` / `Ctrl+K` on desktop or a magnifier icon on mobile that searches animals (name, ear #, tattoo, cage), cages, open tasks, clients, and screens in one list.
 - **Why:** Lets keepers jump straight from anywhere to `"4B"` or `"Hutch R-06"` without navigating to the right screen first.
 
-### 47. Quick "Switch Species" Pill With Live Due-Today Badges
-- **Where:** `src/components/ActiveSpeciesSwitcher.tsx`
-- **Idea:** Show a tiny plain count next to each species in the switcher (e.g., `Rabbit (3 due)` · `Goat (1 overdue)`) so multi-species homesteaders immediately see which barn area needs attention first.
-- **Why:** Eliminates clicking into every species hub just to check if chores are waiting.
-
-### 77. "Search Inside Settings" Box
-- **Where:** `src/components/SettingsAndSyncScreen.tsx` (6 collapsible sections)
-- **Idea:** Add a simple live filter box at the top of Settings (e.g., typing `"photo"`, `"ARBA"`, `"backup"`, `"color"`, `"alarm"`, or `"unit"`) that automatically expands and highlights the matching section.
-- **Why:** Saves tapping through collapsed sections one by one on a phone screen.
-
 ### 103. "Quick-Action Thumb Bar" on the Species Dashboard
 - **Where:** `src/components/SpeciesDashboardScreen.tsx`
 - **Idea:** Add a customizable 4-button thumb strip at the top of the species hub (e.g., `Bench`, `Add Animal`, `Add Task`, `Snap Photo`) so the most common daily taps stay right under the thumb with zero scrolling.
 - **Why:** Speeds up one-handed phone use during quick morning and evening barn checks.
 
-
 ---
 
-## Species Dashboard & Daily Barn Check-Ins (4)
-
+## Species Dashboard & Daily Barn Check-Ins (3)
 *Calm, glanceable hub layouts, quick notes, health watches, and daily wrap-ups.*
-
-### 28. Memo Pad Templates & "Pin Top Note to Dashboard"
-- **Where:** `src/components/SpeciesMemoScreen.tsx`
-- **Idea:** Add starter templates (**Feed Mixing Ratio**, **Emergency Vet Contacts**, **Show Check-In Numbers**, **Barn Checklist**) plus a toggle to pin a compact read-only excerpt on the Species Dashboard.
-- **Why:** Keeps critical daily numbers (like feed scoop ratios or vet phone numbers) visible without opening Memo Pad.
 
 ### 56. Quiet "End-of-Day Barn Check" Summary Sheet
 - **Where:** `src/components/SpeciesDashboardScreen.tsx`, `src/components/TasksScreen.tsx`
@@ -104,11 +84,9 @@
 - **Idea:** Offer 3 one-tap **Dashboard Layouts** (`Daily Chores`, `Show Season`, `Minimal`) alongside existing block ordering so keepers can hide noisy cards without manually rearranging every block.
 - **Why:** Keeps small phone screens calm and focused on the season's real work.
 
-
 ---
 
-## Herd Management, Profiles & Photos (18)
-
+## Herd Management, Profiles & Photos (16)
 *Managing animal records, bulk actions, filters, photos, IDs, exits, and side-by-side comparisons.*
 
 ### 7. Expanded Bulk Herd Actions
@@ -125,11 +103,6 @@
 - **Where:** `src/components/AnimalEditorModal.tsx`, `src/components/bench/BenchQuickAddModal.tsx`
 - **Idea:** Add a **Save & Clone Littermate** button that keeps breed, variety, DOB, sire/dam, cage, and source breeder filled in while clearing only name, tattoo/ear #, and sex.
 - **Why:** Adding a litter of 6–10 kits or a multi-animal purchase from the same breeder is currently tedious one-by-one re-typing.
-
-### 30. Auto-Sequential Tattoo / Ear-Tag Numbering Helper
-- **Where:** `src/components/AnimalEditorModal.tsx`, `src/components/bench/BenchQuickAddModal.tsx`
-- **Idea:** Let each species store a simple ID pattern (e.g., `WC26-01`, prefix + year + counter, or litter letter) with a 1-tap **"Use next available"** chip that skips numbers already in the herd.
-- **Why:** Saves lookup time and avoids accidentally reusing an ear number when tattooing a new litter.
 
 ### 42. One-Tap "Before & After" Photo Compare Slider
 - **Where:** `src/components/AnimalPhotoGallery.tsx`
@@ -150,11 +123,6 @@
 - **Where:** `src/components/herd/AnimalProfileView.tsx`
 - **Idea:** Combine key dates into one clean chronological story on each animal's page (*Born → Weaned → First Weight → First Leg → Bred → Litter → GC → Retired*), filterable by category (`Health / Show / Breeding / Weights`).
 - **Why:** Makes an animal's entire life history readable in seconds — great for older foundation stock and memories.
-
-### 65. Nestbox & Weaning "Age-Badge" Quick Glance on Every Card
-- **Where:** `src/components/herd/HerdListCard.tsx`, `src/components/BenchScreen.tsx`
-- **Idea:** Format ages automatically in the unit breeders actually think in: **days** under 4 weeks (`18d`), **weeks** up to 6 months (`11w`), and **years/months** after (`1y 4m`) — with an optional junior/intermediate/senior show-class hint.
-- **Why:** Saves mental calendar math when glancing at a herd list or checking show-class eligibility.
 
 ### 66. Breed-Standard Senior Weight Range Checker
 - **Where:** `src/domain/arbaBreeds.ts`, `src/components/herd/AnimalProfileView.tsx`, `src/components/ShowsScreen.tsx`
@@ -201,11 +169,9 @@
 - **Idea:** Combine archiving, exit date, exit reason (`Sold / Deceased / Culled / Rehomed`), optional sale price (queued for Economics Ledger), cause-of-loss note, and automatic cage clearing into one clean **Record Exit** dialog.
 - **Why:** Replaces 4–5 separate taps across multiple modals during hard or busy barn days.
 
-
 ---
 
 ## Bench Mode, Voice Dictation & Treatment Logging (5)
-
 *Hands-busy barn-walk workflows, quick-entry tables, saved treatments, and forgiving Undo.*
 
 ### 4. Built-In Voice Dictation Button for Barn Notes
@@ -236,11 +202,9 @@
 - **Idea:** Offer an optional **Spreadsheet Mode** toggle beside the card-by-card Bench view — showing one compact editable row per animal (`Cage | Name | Last Wt | New Wt | BCS | Notes`) for rapid `Enter`-key / Tab entry on laptops or tablets when a helper calls out weights from the scale.
 - **Why:** Two-person weigh-ins are way faster in a compact table than advancing one full-screen card at a time.
 
-
 ---
 
-## Breeding, Litters & Growth (10)
-
+## Breeding, Litters & Growth (9)
 *From pairing choices and rest windows through fostering, weaning, and growth tracking.*
 
 ### 12. Dam / Doe Season Scorecard & Rest-Window Summary
@@ -262,11 +226,6 @@
 - **Where:** `src/components/GrowthAndSurvivalLab.tsx`, `src/components/breeding/BreedingLedgerSection.tsx`
 - **Idea:** Add a 1-tap **"Compare This Litter"** button directly on any breeding/litter row that opens the Growth Lab pre-loaded with just that litter's kits — showing fastest gainer, runt, and spread at 4 / 6 / 8 weeks.
 - **Why:** Makes keeper selection decisions instant when choosing which junior to hold back.
-
-### 63. One-Tap "Copy Last Litter's Sire/Dam" Rebreed Shortcut
-- **Where:** `src/components/breeding/PairingLoggerSection.tsx`, `src/components/breeding/BreedingLedgerSection.tsx`
-- **Idea:** Add a **"Rebreed This Pair"** button on past successful breeding rows that pre-fills the same sire and dam with today's date, immediately showing updated COI and the rest-window gap since last kindling.
-- **Why:** Saves taps when repeating proven matings across seasons.
 
 ### 64. Foster-Kit Tracking Between Simultaneous Litters
 - **Where:** `src/components/breeding/LitterOutcomeModal.tsx`
@@ -293,11 +252,9 @@
 - **Idea:** Add a configurable per-species minimum rest window (`14 / 21 / 30 days`) after kindling/weaning and display a gentle green/amber badge in the dam picker so rested females are obvious right away.
 - **Why:** Protects dam health and makes picking the next pairing safer without checking calendars first.
 
-
 ---
 
 ## Pedigree, Genetics & Ancestor Analysis (10)
-
 *Visual trees, missing-ancestor gaps, color genetics, founder diversity, and plain-English glossary help.*
 
 ### 11. Genetic Goal Finder ("Work Backward From a Variety")
@@ -350,11 +307,9 @@
 - **Idea:** Add a quiet, optional `3G: 14/14` marker or tiny progress ring on Herd cards (when pedigree terms are enabled) so incomplete trees stand out at a glance in the list view.
 - **Why:** Helps keepers prioritize missing ancestor data without opening every profile.
 
-
 ---
 
-## Shows, E-Legs & Judge's Notebook (9)
-
+## Shows, E-Legs & Judge's Notebook (8)
 *Entry checks, packing lists, show-table mode, GC packets, legs tracking, and judge bookings.*
 
 ### 16. Show-Day Packing Checklist & Truck-Load Card
@@ -382,11 +337,6 @@
 - **Idea:** When an animal hits `3/3` legs, offer a 1-tap **Build GC Packet** button that bundles the animal's registration summary, all 3 leg dates/judges/certificate numbers, and full-size certificate photos into one neat printable PDF.
 - **Why:** Turns scattered certificate photos into an instant submission-ready Grand Champion packet.
 
-### 61. E-Legs "Duplicate / Missing Certificate Photo" Quick Filter
-- **Where:** `src/components/ELegsScreen.tsx`
-- **Idea:** Add two tiny filter chips on the E-Legs screen — **Missing Photo** (legs logged with no certificate image attached) and **Missing Cert #** — so exhibitors can catch incomplete proof before a championship application deadline.
-- **Why:** Keeps show records audit-ready without opening each leg row individually.
-
 ### 80. Quick "Pair-Lock / Hold" Status for Upcoming Shows
 - **Where:** `src/components/ShowsScreen.tsx`, `src/components/breeding/PairingLoggerSection.tsx`
 - **Idea:** Let keepers mark a doe/female or buck as **"On Show Hold"** until a show date — displaying a gentle reminder in Pairing Logger (*"Entered in Spring Classic on 04/12 — avoid breeding until after"*) so nobody accidentally ruins a show coat or weight class.
@@ -402,11 +352,9 @@
 - **Idea:** Add a pre-flight entry checklist that flags entered animals missing an Ear #, Variety, Sex, or recent Weight — or carrying an active withdrawal hold — before the keeper mails or emails entries.
 - **Why:** Catches silly entry-form errors and DQs before paying non-refundable fees.
 
-
 ---
 
 ## Facility, Cages & Biosecurity (3)
-
 *Phone-friendly cage moves, downsizing previews, and quarantine isolation tracking.*
 
 ### 15. Mobile-Friendly "Pick Up → Place Here" Cage Moves & Pen Swap
@@ -424,17 +372,10 @@
 - **Idea:** Let keepers mark a new purchase or returning show animal as **"In Quarantine"** with a species default duration (e.g., 14 / 21 / 30 days) — adding a clear pen badge, automatic Calendar/Task check-in date, and a gentle reminder not to mix it into breeding pens early.
 - **Why:** Protects whole herds from bringing home illness after shows or auctions.
 
-
 ---
 
-## Tasks, Calendar & Scheduling (8)
-
+## Tasks, Calendar & Scheduling (7)
 *Recurring chores, overdue snoozes, seasonal packs, timelines, age-out dates, and reminder hours.*
-
-### 13. Task Snooze & One-Tap "Push Overdue" Batch
-- **Where:** `src/components/TasksScreen.tsx`
-- **Idea:** Add quick `Tomorrow`, `+3d`, and `+1 wk` buttons on overdue/today task rows, plus a **"Reschedule all overdue"** batch action.
-- **Why:** Returning from a show weekend or busy week today means editing each overdue chore's due date one by one.
 
 ### 14. Recurring Barn Chore Templates
 - **Where:** `src/components/TasksScreen.tsx`, `src/components/speciesDashboard/NewTaskForm.tsx`
@@ -471,11 +412,9 @@
 - **Idea:** Bundle 1-tap seasonal barn-prep task packs (**Winter Freeze Prep**, **Summer Heat Prep**, **Show Season Kickoff**, **Spring Sanitize**) that queue practical maintenance chores in one tap.
 - **Why:** Keeps seasonal maintenance from slipping through the cracks when weather shifts fast.
 
-
 ---
 
 ## Feed, Economics, Processing, Fiber & Tax (11)
-
 *Feed tracking and recalls, cost-per-pound math, processing, wool/fiber, mileage, tax prep, and 4-H/FFA books.*
 
 ### 18. Feed Burn-Rate & "Days of Feed Left" Reorder Alert
@@ -533,11 +472,9 @@
 - **Idea:** Summarize optional exit and loss tags by season, age group (kit / junior / senior), and cage zone so keepers can spot recurring health patterns early instead of guessing from memory.
 - **Why:** Turns difficult losses into practical husbandry improvements for future litters.
 
-
 ---
 
 ## Client CRM, Sales & Barn Journal (6)
-
 *Buyer messaging, source directories, co-ownership, go-home packets, and seasonal weather/journal memories.*
 
 ### 17. One-Tap Buyer Message Templates (`Copy` / `SMS` / `Email`)
@@ -570,11 +507,9 @@
 - **Idea:** When completing a sale, offer a 1-tap **Print Go-Home Sheet** combining the animal's pedigree/birth summary, current feed brand & scoop amount (from Feed Ledger), last weight, last treatment/withdrawal clearance, and editable species care tips.
 - **Why:** Sends new owners home with accurate, trustworthy info tailored to the exact animal they bought.
 
-
 ---
 
-## Import, Export, Backup, Data Health & OCR (13)
-
+## Import, Export, Backup, Data Health & OCR (12)
 *Safer spreadsheets, rollback history, QR/transfer handoffs, backup confidence, Cold Store peeks, and OCR helpers.*
 
 ### 5. In-App Camera QR Scanner for Printed Cage Cards
@@ -617,11 +552,6 @@
 - **Idea:** Allow exporting a **selected subset** (one breed, one bloodline, or ticked animals plus their ancestor trees) instead of only the entire workspace or a single animal.
 - **Why:** Great for splitting a partnership herd, passing a bloodline to a family member, or trimming down a second phone.
 
-### 76. Calm "First-Run Backup Setup" Reminder After Real Data Appears
-- **Where:** `src/components/SpeciesDashboardScreen.tsx`, `src/components/GettingStartedScreen.tsx`
-- **Idea:** Once a keeper exits sample mode and saves their first **5 real animals** (not immediately on an empty install), show a single friendly card offering **1-tap backup download** or **pick a sync folder** — then dismiss cleanly.
-- **Why:** Prompts backup protection at the exact moment data actually starts to matter, without nagging brand-new explorers.
-
 ### 86. Printable "Blank Barn Intake Sheet" for Shows & Auctions
 - **Where:** `src/components/PedigreeOcrScannerPanel.tsx`, `src/components/ReportsScreen.tsx`
 - **Idea:** Provide a crisp, OCR-friendly printable **Buy / Intake Card** with clean boxes for Name, Ear #, Breed, Variety, Sex, DOB, Price, Sire/Dam, and Breeder Contact — designed so filling it in with a pen at an auction scans cleanly back into the app later.
@@ -642,11 +572,9 @@
 - **Idea:** Add a plain-English **3-2-1 Safety Check** card showing the last backup date for each tier (in-browser vault, downloaded file, external copy) with simple, novice-friendly steps for copying to a USB stick or phone SD card.
 - **Why:** Protects non-technical keepers against lost phones or cleared browser data.
 
-
 ---
 
-## Printing, Packets, Reports & Onboarding (11)
-
+## Printing, Packets, Reports & Onboarding (10)
 *Binder packs, barn posters, thermal labels, vet packets, progeny/annual summaries, and first-run tours.*
 
 ### 19. One-Click Complete Herd Binder Pack
@@ -663,11 +591,6 @@
 - **Where:** `src/components/PrintPreviewModal.tsx`, `src/components/herd/HerdBatchPrintPreview.tsx`
 - **Idea:** Add printable **Binder Divider Tabs** (by breed, sex, or row/section) and an optional **High-Ink-Saver / Thermal Monochrome** print toggle that strips tinted backgrounds automatically for cheap black-and-white home printers.
 - **Why:** Saves toner/ink and keeps physical barn binders organized alongside digital ones.
-
-### 46. "First-Time Visitor" Guided Tour on Sample Herd
-- **Where:** `src/components/GettingStartedScreen.tsx`, `src/components/SpeciesDashboardScreen.tsx`
-- **Idea:** Offer an optional 4-card dismissible walkthrough right after loading the sample herd (*1. Open an animal → 2. Try Bench → 3. Check a pairing COI → 4. Remove sample herd when ready*).
-- **Why:** Helps brand-new, non-technical users discover the app's best tools in 60 seconds without reading manuals.
 
 ### 49. Printable "Barn Poster" — Withdrawal Hold Board
 - **Where:** `src/components/ReportsScreen.tsx`, `src/components/speciesDashboard/`

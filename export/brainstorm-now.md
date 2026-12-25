@@ -1,7 +1,7 @@
 # Brainstormed Improvements — Now vs. Later (Keeper Build Visibility)
 
 - **Updated:** 2026-12-24
-- **Source:** All **116** entries copied verbatim from `export/brainstorm.md` (original `#` IDs preserved).
+- **Source:** All **106** entries copied verbatim from `export/brainstorm.md` (original `#` IDs preserved).
 - **Verified against:** `src/app/contentPluginManifest.ts` and `src/app/moduleHiderIds.ts` (keeper build defaults).
 
 ## Keeper-Build Visibility Legend
@@ -15,14 +15,13 @@
 
 | Bucket | Count |
 | --- | ---: |
-| **Now** (active today) | 71 |
-| **Later** (hidden or new) | 45 |
-| **Total** | **116** |
+| **Now** (active today) | 62 |
+| **Later** (hidden or new) | 44 |
+| **Total** | **106** |
 
 ---
 
-## Now — Visible / Active Modules in Keeper Build (71)
-
+## Now — Visible / Active Modules in Keeper Build (62)
 *Affects screens, modals, and framework plumbing that are **active** to the user today. Hybrid entries that also mention a hidden module note which smaller piece waits for Later.*
 
 ### 1. Text-Size Scale & High-Contrast "Barn Sunlight" Theme
@@ -68,30 +67,15 @@
 - **Idea:** Add a compact production summary card on breeding-female (and optionally sire) profiles showing litters count, born vs. weaned totals, survival %, average weaning weight, best litter, days since last kindling, and suggested rest window.
 - **Why:** Surfaces selection decisions directly from litter and weight records breeders are already logging, without digging across multiple screens.
 
-### 13. Task Snooze & One-Tap "Push Overdue" Batch
-- **Where:** `src/components/TasksScreen.tsx`
-- **Idea:** Add quick `Tomorrow`, `+3d`, and `+1 wk` buttons on overdue/today task rows, plus a **"Reschedule all overdue"** batch action.
-- **Why:** Returning from a show weekend or busy week today means editing each overdue chore's due date one by one.
-
 ### 14. Recurring Barn Chore Templates
 - **Where:** `src/components/TasksScreen.tsx`, `src/components/speciesDashboard/NewTaskForm.tsx`
 - **Idea:** Extend recurring scheduling beyond cage maintenance (`facilityBoard.ts`) to everyday chores (e.g., *repeat every 14 / 30 / 90 days*): nail trims, water bottle sanitizing, nestbox inspections, scale calibration, or weigh-ins. When ticked off, it automatically queues the next due date.
 - **Why:** Cuts repetitive manual task creation for routine herd upkeep.
 
-### 28. Memo Pad Templates & "Pin Top Note to Dashboard"
-- **Where:** `src/components/SpeciesMemoScreen.tsx`
-- **Idea:** Add starter templates (**Feed Mixing Ratio**, **Emergency Vet Contacts**, **Show Check-In Numbers**, **Barn Checklist**) plus a toggle to pin a compact read-only excerpt on the Species Dashboard.
-- **Why:** Keeps critical daily numbers (like feed scoop ratios or vet phone numbers) visible without opening Memo Pad.
-
 ### 29. Guided "Wean & Split Litter" Wizard
 - **Where:** `src/components/breeding/LitterOutcomeModal.tsx`
 - **Idea:** Add a single **Wean Litter** flow where keepers mark kept vs. sale/growout kits, assign sexes, provisional varieties, cages, and sequential IDs in one compact table — creating individual records in a single batch.
 - **Why:** Turns weaning a litter of 6–10 kits into one quick pass instead of opening the Add Animal modal repeatedly.
-
-### 30. Auto-Sequential Tattoo / Ear-Tag Numbering Helper
-- **Where:** `src/components/AnimalEditorModal.tsx`, `src/components/bench/BenchQuickAddModal.tsx`
-- **Idea:** Let each species store a simple ID pattern (e.g., `WC26-01`, prefix + year + counter, or litter letter) with a 1-tap **"Use next available"** chip that skips numbers already in the herd.
-- **Why:** Saves lookup time and avoids accidentally reusing an ear number when tattooing a new litter.
 
 ### 32. Saved Medication & Treatment Presets
 - **Where:** `src/components/herd/HerdCareJournal.tsx`, `src/components/BenchScreen.tsx`
@@ -135,16 +119,6 @@
 - **Idea:** Turn data-health findings into a step-by-step **5-Minute Tidy Card** (*"3 active animals missing birth dates · 2 missing cage · 4 with old 'needs fix' tags"*) with inline quick-fix inputs so keepers never have to hunt through profiles one by one.
 - **Why:** Turns record hygiene into quick, satisfying taps.
 
-### 46. "First-Time Visitor" Guided Tour on Sample Herd
-- **Where:** `src/components/GettingStartedScreen.tsx`, `src/components/SpeciesDashboardScreen.tsx`
-- **Idea:** Offer an optional 4-card dismissible walkthrough right after loading the sample herd (*1. Open an animal → 2. Try Bench → 3. Check a pairing COI → 4. Remove sample herd when ready*).
-- **Why:** Helps brand-new, non-technical users discover the app's best tools in 60 seconds without reading manuals.
-
-### 47. Quick "Switch Species" Pill With Live Due-Today Badges
-- **Where:** `src/components/ActiveSpeciesSwitcher.tsx`
-- **Idea:** Show a tiny plain count next to each species in the switcher (e.g., `Rabbit (3 due)` · `Goat (1 overdue)`) so multi-species homesteaders immediately see which barn area needs attention first.
-- **Why:** Eliminates clicking into every species hub just to check if chores are waiting.
-
 ### 49. Printable "Barn Poster" — Withdrawal Hold Board
 - **Visibility note:** Active data + `SpeciesDashboardScreen` / `PrintPreviewModal`; `ReportsScreen` door waits for `reports`.
 - **Where:** `src/components/ReportsScreen.tsx`, `src/components/speciesDashboard/`
@@ -186,20 +160,10 @@
 - **Idea:** Allow exporting a **selected subset** (one breed, one bloodline, or ticked animals plus their ancestor trees) instead of only the entire workspace or a single animal.
 - **Why:** Great for splitting a partnership herd, passing a bloodline to a family member, or trimming down a second phone.
 
-### 63. One-Tap "Copy Last Litter's Sire/Dam" Rebreed Shortcut
-- **Where:** `src/components/breeding/PairingLoggerSection.tsx`, `src/components/breeding/BreedingLedgerSection.tsx`
-- **Idea:** Add a **"Rebreed This Pair"** button on past successful breeding rows that pre-fills the same sire and dam with today's date, immediately showing updated COI and the rest-window gap since last kindling.
-- **Why:** Saves taps when repeating proven matings across seasons.
-
 ### 64. Foster-Kit Tracking Between Simultaneous Litters
 - **Where:** `src/components/breeding/LitterOutcomeModal.tsx`
 - **Idea:** Add a **"Fostered In / Out"** count and optional linked dam picker when two does kindle within a few days of each other, so **genetic parents** stay accurate on the pedigree while **nursing doe** load stays accurate for barn checks.
 - **Why:** Fostering kits is standard practice — separating genetic dam from nurse dam prevents pedigree mix-ups and mis-scored maternal survival.
-
-### 65. Nestbox & Weaning "Age-Badge" Quick Glance on Every Card
-- **Where:** `src/components/herd/HerdListCard.tsx`, `src/components/BenchScreen.tsx`
-- **Idea:** Format ages automatically in the unit breeders actually think in: **days** under 4 weeks (`18d`), **weeks** up to 6 months (`11w`), and **years/months** after (`1y 4m`) — with an optional junior/intermediate/senior show-class hint.
-- **Why:** Saves mental calendar math when glancing at a herd list or checking show-class eligibility.
 
 ### 66. Breed-Standard Senior Weight Range Checker
 - **Visibility note:** `arbaBreeds.ts` and `AnimalProfileView` are **active**; pre-show check inside `ShowsScreen` waits for `shows`.
@@ -249,16 +213,6 @@
 - **Where:** `src/components/herd/HerdBulkActionBar.tsx` (when exactly 2 animals are ticked)
 - **Idea:** Show a clean **"Compare 2"** button comparing photo, age, weight, ADG, show legs/honors, coat/variety, genotype/carriers, COI, and litter/production stats side by side in two columns.
 - **Why:** The #1 decision at weaning and show entry is *"Should I keep Kit A or Kit B?"* — a 2-column compare answers it in seconds.
-
-### 76. Calm "First-Run Backup Setup" Reminder After Real Data Appears
-- **Where:** `src/components/SpeciesDashboardScreen.tsx`, `src/components/GettingStartedScreen.tsx`
-- **Idea:** Once a keeper exits sample mode and saves their first **5 real animals** (not immediately on an empty install), show a single friendly card offering **1-tap backup download** or **pick a sync folder** — then dismiss cleanly.
-- **Why:** Prompts backup protection at the exact moment data actually starts to matter, without nagging brand-new explorers.
-
-### 77. "Search Inside Settings" Box
-- **Where:** `src/components/SettingsAndSyncScreen.tsx` (6 collapsible sections)
-- **Idea:** Add a simple live filter box at the top of Settings (e.g., typing `"photo"`, `"ARBA"`, `"backup"`, `"color"`, `"alarm"`, or `"unit"`) that automatically expands and highlights the matching section.
-- **Why:** Saves tapping through collapsed sections one by one on a phone screen.
 
 ### 79. Printable "Gantt Wall Schedule" (2-Week & 30-Day Barn Sheet)
 - **Where:** `src/components/SchedulerGantt.tsx`
@@ -396,11 +350,9 @@
 - **Idea:** Bundle 1-tap seasonal barn-prep task packs (**Winter Freeze Prep**, **Summer Heat Prep**, **Show Season Kickoff**, **Spring Sanitize**) that queue practical maintenance chores in one tap.
 - **Why:** Keeps seasonal maintenance from slipping through the cracks when weather shifts fast.
 
-
 ---
 
-## Later — Hidden Modules/Plugins or New Capabilities (45)
-
+## Later — Hidden Modules/Plugins or New Capabilities (44)
 *Builds on modules/plugins currently **hidden** in `src/app/contentPluginManifest.ts` or `src/app/moduleHiderIds.ts`, OR introduces an entirely new module, browser API, or transfer protocol.*
 
 ### 4. Built-In Voice Dictation Button for Barn Notes
@@ -576,12 +528,6 @@
 - **Where:** `src/components/ELegsScreen.tsx`
 - **Idea:** When an animal hits `3/3` legs, offer a 1-tap **Build GC Packet** button that bundles the animal's registration summary, all 3 leg dates/judges/certificate numbers, and full-size certificate photos into one neat printable PDF.
 - **Why:** Turns scattered certificate photos into an instant submission-ready Grand Champion packet.
-
-### 61. E-Legs "Duplicate / Missing Certificate Photo" Quick Filter
-- **Visibility note:** Builds on `e-legs` (`ELegsScreen` is **hidden**).
-- **Where:** `src/components/ELegsScreen.tsx`
-- **Idea:** Add two tiny filter chips on the E-Legs screen — **Missing Photo** (legs logged with no certificate image attached) and **Missing Cert #** — so exhibitors can catch incomplete proof before a championship application deadline.
-- **Why:** Keeps show records audit-ready without opening each leg row individually.
 
 ### 62. Processing Cost-Per-Pound Calculator (Meat & Pelt ROI)
 - **Visibility note:** Builds on `economics` (`ProcessingTab`, `LedgerTab` are **hidden**).

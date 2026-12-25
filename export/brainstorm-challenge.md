@@ -1,84 +1,23 @@
 # Brainstormed Improvements — Sorted by Complexity & Tokens Needed
 
 - **Updated:** 2026-12-24
-- **Source:** All **116** entries copied verbatim from `export/brainstorm.md` (original `#` IDs preserved).
+- **Source:** All **106** entries copied verbatim from `export/brainstorm.md` (original `#` IDs preserved).
 - **How to read:** Tiers estimate engineering complexity and typical agent token/slice cost — useful for picking small safe wins or sizing work orders.
 
 ## Tier Summary
 
 | Tier | Count | Typical Scope |
 | --- | ---: | --- |
-| Tier 1 — Quick Wins (Low Complexity · Low Tokens) | 21 | Usually 1 small edit/slice · 1 short chat turn · minimal risk |
+| Tier 1 — Quick Wins (Low Complexity · Low Tokens) | 11 | Usually 1 small edit/slice · 1 short chat turn · minimal risk |
 | Tier 2 — Moderate (Medium Complexity · Medium Tokens) | 47 | Usually 1 focused work order · touches 1–2 screens + small helper/state |
 | Tier 3 — Substantial (High Complexity · High Tokens) | 41 | Usually 2–3 slices · multi-component UI, cross-screen data joins, print/PDF builders, or visual engines |
 | Tier 4 — Architectural / XL (Very High Complexity · Very High Tokens) | 7 | Multi-work-order · cross-layer contracts, new protocols/camera APIs, schema extensions, or rollback/undo infrastructure |
-| **Total** | **116** | |
+| **Total** | **106** | |
 
 ---
 
-## Tier 1 — Quick Wins (Low Complexity · Low Tokens) (21)
-
+## Tier 1 — Quick Wins (Low Complexity · Low Tokens) (11)
 *Usually 1 small edit/slice · 1 short chat turn · minimal risk*
-
-### 13. Task Snooze & One-Tap "Push Overdue" Batch
-- **Complexity note:** Tiny date-bump buttons + batch overdue update on existing Tasks state.
-- **Where:** `src/components/TasksScreen.tsx`
-- **Idea:** Add quick `Tomorrow`, `+3d`, and `+1 wk` buttons on overdue/today task rows, plus a **"Reschedule all overdue"** batch action.
-- **Why:** Returning from a show weekend or busy week today means editing each overdue chore's due date one by one.
-
-### 28. Memo Pad Templates & "Pin Top Note to Dashboard"
-- **Complexity note:** Static starter templates + optional pinned dashboard excerpt.
-- **Where:** `src/components/SpeciesMemoScreen.tsx`
-- **Idea:** Add starter templates (**Feed Mixing Ratio**, **Emergency Vet Contacts**, **Show Check-In Numbers**, **Barn Checklist**) plus a toggle to pin a compact read-only excerpt on the Species Dashboard.
-- **Why:** Keeps critical daily numbers (like feed scoop ratios or vet phone numbers) visible without opening Memo Pad.
-
-### 30. Auto-Sequential Tattoo / Ear-Tag Numbering Helper
-- **Complexity note:** Small species ID-pattern setting + next-available string helper.
-- **Where:** `src/components/AnimalEditorModal.tsx`, `src/components/bench/BenchQuickAddModal.tsx`
-- **Idea:** Let each species store a simple ID pattern (e.g., `WC26-01`, prefix + year + counter, or litter letter) with a 1-tap **"Use next available"** chip that skips numbers already in the herd.
-- **Why:** Saves lookup time and avoids accidentally reusing an ear number when tattooing a new litter.
-
-### 46. "First-Time Visitor" Guided Tour on Sample Herd
-- **Complexity note:** 4 static dismissible tour cards tied to sample-herd state.
-- **Where:** `src/components/GettingStartedScreen.tsx`, `src/components/SpeciesDashboardScreen.tsx`
-- **Idea:** Offer an optional 4-card dismissible walkthrough right after loading the sample herd (*1. Open an animal → 2. Try Bench → 3. Check a pairing COI → 4. Remove sample herd when ready*).
-- **Why:** Helps brand-new, non-technical users discover the app's best tools in 60 seconds without reading manuals.
-
-### 47. Quick "Switch Species" Pill With Live Due-Today Badges
-- **Complexity note:** Read-only due/overdue count badge beside existing species switcher pills.
-- **Where:** `src/components/ActiveSpeciesSwitcher.tsx`
-- **Idea:** Show a tiny plain count next to each species in the switcher (e.g., `Rabbit (3 due)` · `Goat (1 overdue)`) so multi-species homesteaders immediately see which barn area needs attention first.
-- **Why:** Eliminates clicking into every species hub just to check if chores are waiting.
-
-### 61. E-Legs "Duplicate / Missing Certificate Photo" Quick Filter
-- **Complexity note:** Two filter chips checking existing photo/cert# fields on ELegsScreen.
-- **Where:** `src/components/ELegsScreen.tsx`
-- **Idea:** Add two tiny filter chips on the E-Legs screen — **Missing Photo** (legs logged with no certificate image attached) and **Missing Cert #** — so exhibitors can catch incomplete proof before a championship application deadline.
-- **Why:** Keeps show records audit-ready without opening each leg row individually.
-
-### 63. One-Tap "Copy Last Litter's Sire/Dam" Rebreed Shortcut
-- **Complexity note:** Prefill PairingLogger inputs from an existing breeding row.
-- **Where:** `src/components/breeding/PairingLoggerSection.tsx`, `src/components/breeding/BreedingLedgerSection.tsx`
-- **Idea:** Add a **"Rebreed This Pair"** button on past successful breeding rows that pre-fills the same sire and dam with today's date, immediately showing updated COI and the rest-window gap since last kindling.
-- **Why:** Saves taps when repeating proven matings across seasons.
-
-### 65. Nestbox & Weaning "Age-Badge" Quick Glance on Every Card
-- **Complexity note:** Pure date-format helper rendered on Herd and Bench cards.
-- **Where:** `src/components/herd/HerdListCard.tsx`, `src/components/BenchScreen.tsx`
-- **Idea:** Format ages automatically in the unit breeders actually think in: **days** under 4 weeks (`18d`), **weeks** up to 6 months (`11w`), and **years/months** after (`1y 4m`) — with an optional junior/intermediate/senior show-class hint.
-- **Why:** Saves mental calendar math when glancing at a herd list or checking show-class eligibility.
-
-### 76. Calm "First-Run Backup Setup" Reminder After Real Data Appears
-- **Complexity note:** One dismissible card triggered when real animal count crosses 5.
-- **Where:** `src/components/SpeciesDashboardScreen.tsx`, `src/components/GettingStartedScreen.tsx`
-- **Idea:** Once a keeper exits sample mode and saves their first **5 real animals** (not immediately on an empty install), show a single friendly card offering **1-tap backup download** or **pick a sync folder** — then dismiss cleanly.
-- **Why:** Prompts backup protection at the exact moment data actually starts to matter, without nagging brand-new explorers.
-
-### 77. "Search Inside Settings" Box
-- **Complexity note:** Live keyword filter expanding existing collapsed Settings sections.
-- **Where:** `src/components/SettingsAndSyncScreen.tsx` (6 collapsible sections)
-- **Idea:** Add a simple live filter box at the top of Settings (e.g., typing `"photo"`, `"ARBA"`, `"backup"`, `"color"`, `"alarm"`, or `"unit"`) that automatically expands and highlights the matching section.
-- **Why:** Saves tapping through collapsed sections one by one on a phone screen.
 
 ### 81. Smart "Litter Name Theme" Generator
 - **Complexity note:** Small optional prefix/theme list inside LitterOutcomeModal.
@@ -146,11 +85,9 @@
 - **Idea:** Bundle 1-tap seasonal barn-prep task packs (**Winter Freeze Prep**, **Summer Heat Prep**, **Show Season Kickoff**, **Spring Sanitize**) that queue practical maintenance chores in one tap.
 - **Why:** Keeps seasonal maintenance from slipping through the cracks when weather shifts fast.
 
-
 ---
 
 ## Tier 2 — Moderate (Medium Complexity · Medium Tokens) (47)
-
 *Usually 1 focused work order · touches 1–2 screens + small helper/state*
 
 ### 8. Saved Herd Views & Remembered Filters
@@ -435,11 +372,9 @@
 - **Idea:** Generate a clean 1-page annual keepsake recap per species — animals cared for, litters born, legs/GCs earned, best-gaining junior, top dam/sire, feed purchased, and net P&L — ready to print or save.
 - **Why:** Gives keepers a proud, meaningful annual milestone snapshot from records they already keep.
 
-
 ---
 
 ## Tier 3 — Substantial (High Complexity · High Tokens) (41)
-
 *Usually 2–3 slices · multi-component UI, cross-screen data joins, print/PDF builders, or visual engines*
 
 ### 1. Text-Size Scale & High-Contrast "Barn Sunlight" Theme
@@ -691,11 +626,9 @@
 - **Idea:** Generate a crisp 1-page **Vet Summary PDF** showing signalment, age, weight trend, BCS, recent treatments and dosages, active withdrawal dates, and the last 14 days of care notes.
 - **Why:** Hands a veterinarian the exact timeline they need in seconds — especially useful during stressful emergencies.
 
-
 ---
 
 ## Tier 4 — Architectural / XL (Very High Complexity · Very High Tokens) (7)
-
 *Multi-work-order · cross-layer contracts, new protocols/camera APIs, schema extensions, or rollback/undo infrastructure*
 
 ### 3. Global Quick-Jump Finder (`/` or Single Tap)
